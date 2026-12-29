@@ -1,0 +1,450 @@
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #1f2630;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --dem: #3b82f6;
+  --rep: #ef4444;
+  --ind: #a855f7;
+  --other: #6b7280;
+  --green: #22c55e;
+  --amber: #f59e0b;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%; width: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  font-size: 14px; line-height: 1.45;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+#map-pane {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  background: #0b1016;
+}
+
+.hidden { display: none !important; }
+
+.hud-card {
+  position: absolute;
+  top: 14px;
+  left: 54px;
+  z-index: 900;
+  background: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  max-width: 440px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+.hud-era-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hud-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.badge-verified {
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+.badge-warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+.badge-pre {
+  background: rgba(139, 148, 158, 0.18);
+  color: #c9d1d9;
+  border: 1px solid rgba(139, 148, 158, 0.35);
+}
+
+.hud-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.hud-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.hud-btn:hover { background: #2b3440; border-color: #484f58; }
+.hud-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: #93c5fd;
+}
+
+#timeline-bar {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  width: min(680px, calc(100% - 36px));
+  background: rgba(13, 17, 23, 0.93);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+}
+
+.nav-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.nav-btn:hover:not(:disabled) { background: #2b3440; border-color: var(--accent); }
+.nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.slider-wrap { flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; }
+#era-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin: 0;
+}
+.slider-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+#slider-counter { color: var(--text); font-weight: 600; }
+
+/* Sidebar */
+#sidebar {
+  width: 420px;
+  flex: 0 0 420px;
+  height: 100%;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#search-header {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.brand-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.brand-row h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.brand-span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+#search-form {
+  display: flex;
+  gap: 6px;
+}
+#addr-input {
+  flex: 1 1 auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 13px;
+  outline: none;
+}
+#addr-input:focus { border-color: var(--accent); }
+#btn-search {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#btn-search:hover { background: #2563eb; }
+
+.search-status {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 17px;
+}
+.search-status.error { color: #f87171; }
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.preset-chip {
+  background: var(--surface-2);
+  color: #c9d1d9;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.preset-chip:hover { border-color: var(--accent); color: #fff; }
+
+#tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.tab-btn {
+  flex: 1 1 50%;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.panel {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 16px 24px;
+}
+
+.empty-state {
+  color: #c9d1d9;
+  font-size: 13px;
+  padding: 8px 2px;
+}
+.muted { color: var(--muted); font-size: 12px; }
+
+/* Era summary card */
+.era-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.era-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.era-card-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+.era-card-note {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fcd34d;
+  font-size: 12px;
+}
+.era-card-src {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid #21262d;
+  padding-top: 6px;
+}
+
+/* Race cards */
+.race-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+}
+.race-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.race-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+.margin-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.margin-D { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+.margin-R { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+.margin-O { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
+
+.cand-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.cand-table td {
+  padding: 4px 3px;
+  border-top: 1px solid #1f2630;
+}
+.cand-table tr:first-child td { border-top: none; }
+.cand-name { font-weight: 500; }
+.cand-win { font-weight: 700; color: #fff; }
+.star { color: #fbbf24; margin-right: 4px; }
+.party-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+.party-D { background: rgba(59,130,246,0.22); color: #93c5fd; }
+.party-R { background: rgba(239,68,68,0.22); color: #fca5a5; }
+.party-O { background: rgba(139,148,158,0.22); color: #c9d1d9; }
+
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.race-footer {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid #21262d;
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gap-card {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px dashed rgba(245, 158, 11, 0.45);
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: #fde68a;
+}
+.gap-card .gap-title { font-weight: 700; margin-bottom: 4px; }
+.gap-members {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(245, 158, 11, 0.25);
+  color: #e6edf3;
+  font-size: 12px;
+}
+
+/* All eras list */
+.era-list-item {
+  width: 100%;
+  text-align: left;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-bottom: 7px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.era-list-item:hover { border-color: #484f58; background: #131922; }
+.era-list-item.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.era-list-left { display: flex; flex-direction: column; gap: 2px; }
+.era-list-title { font-weight: 700; font-size: 13px; }
+.era-list-sub { font-size: 11.5px; color: var(--muted); }
+.era-list-badge {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  #app { flex-direction: column; }
+  #map-pane { height: 50vh; flex: 0 0 50vh; }
+  #sidebar { width: 100%; flex: 1 1 auto; height: 50vh; border-left: none; border-top: 1px solid var(--border); }
+  .hud-card { left: 10px; right: 10px; max-width: none; }
+}

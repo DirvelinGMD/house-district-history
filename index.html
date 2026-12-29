@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U.S. House District History — Any Address (1789–2027)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230d1117%22/><circle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22none%22 stroke=%22%2338bdf8%22 stroke-width=%222.5%22/><circle cx=%2216%22 cy=%2216%22 r=%223.5%22 fill=%22%23ef4444%22/></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="map-pane">
+      <div id="map"></div>
+
+      <div id="hud-top-left" class="hud-card hidden">
+        <div class="hud-era-row">
+          <span id="hud-era-title" class="hud-title">—</span>
+          <span id="hud-pip-badge" class="badge badge-verified">PIP Verified</span>
+        </div>
+        <div id="hud-era-sub" class="hud-sub">—</div>
+        <div class="hud-actions">
+          <button id="btn-fit-district" class="hud-btn" title="Fit map to district boundary">Fit District</button>
+          <button id="btn-zoom-addr" class="hud-btn" title="Zoom to address pin">Zoom to Address</button>
+          <button id="btn-ghost" class="hud-btn" title="Toggle previous era outline">Ghost Prev Era</button>
+          <button id="btn-basemap" class="hud-btn" title="Switch between OSM and Esri Imagery">Satellite</button>
+        </div>
+      </div>
+
+      <div id="hud-welcome" class="hud-card">
+        <div class="hud-title">U.S. House District History (1789–2027)</div>
+        <div class="hud-sub">Enter any U.S. address, enter lat/lon, or click anywhere on the map to trace every congressional district that covered it.</div>
+      </div>
+
+      <div id="timeline-bar" class="hidden">
+        <button id="btn-prev" class="nav-btn" aria-label="Previous era" title="Previous era (Left arrow)">&#9664;</button>
+        <div class="slider-wrap">
+          <input id="era-slider" type="range" min="0" max="0" value="0" step="1" />
+          <div class="slider-meta">
+            <span id="slider-left-label">—</span>
+            <span id="slider-counter">—</span>
+            <span id="slider-right-label">—</span>
+          </div>
+        </div>
+        <button id="btn-next" class="nav-btn" aria-label="Next era" title="Next era (Right arrow)">&#9654;</button>
+      </div>
+    </main>
+
+    <aside id="sidebar">
+      <header id="search-header">
+        <div class="brand-row">
+          <h1>House District History</h1>
+          <span class="brand-span">1789–2027</span>
+        </div>
+        <form id="search-form" autocomplete="off">
+          <input id="addr-input" type="text" placeholder="Any U.S. address or lat, lon..." aria-label="U.S. address or coordinates" />
+          <button id="btn-search" type="submit">Go</button>
+        </form>
+        <div id="search-status" class="search-status">Click the map or search any U.S. address.</div>
+        <div class="presets">
+          <button type="button" class="preset-chip" data-addr="4660 N River Rd, Oceanside, CA 92057" data-lat="33.245322" data-lon="-117.310417" data-state="CA">Oceanside, CA</button>
+          <button type="button" class="preset-chip" data-addr="350 Fifth Ave, New York, NY 10118" data-lat="40.748441" data-lon="-73.985664" data-state="NY">NYC, NY</button>
+          <button type="button" class="preset-chip" data-addr="1625 13th St, Lubbock, TX 79401" data-lat="33.58457" data-lon="-101.85517" data-state="TX">Lubbock, TX</button>
+          <button type="button" class="preset-chip" data-addr="77 S High St, Columbus, OH 43215" data-lat="39.96094" data-lon="-83.00127" data-state="OH">Columbus, OH</button>
+          <button type="button" class="preset-chip" data-addr="632 W 6th Ave, Anchorage, AK 99501" data-lat="61.21658" data-lon="-149.89485" data-state="AK">Anchorage, AK</button>
+        </div>
+      </header>
+
+      <nav id="tabs" class="hidden">
+        <button id="tab-results" class="tab-btn active" data-tab="results">Election Results</button>
+        <button id="tab-eras" class="tab-btn" data-tab="eras">All Eras</button>
+      </nav>
+
+      <section id="panel-results" class="panel">
+        <div class="empty-state">
+          <p>Search for a U.S. address or click on the map to run client-side point-in-polygon lookup against every U.S. House district map from the 1st Congress (1789) through the 120th Congress (2027).</p>
+          <p class="muted">Boundaries: UCLA cdmaps (1st–119th) &amp; Census TIGER 2026 (120th, 9 redrawn states).<br/>Returns: Clerk of the House (1920–1974), MIT MEDSL (1976–2024), CA SOS &amp; Wikipedia (2026).</p>
+        </div>
+      </section>
+
+      <section id="panel-eras" class="panel hidden"></section>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
